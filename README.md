@@ -1,8 +1,46 @@
 # 🧠 Claude Cache Advisor
 
-> Make Anthropic prompt caching **visible, measurable, and actionable** — for both Claude Code users and API developers.
+> Make Anthropic prompt caching **visible, measurable, and actionable** — for API developers and Claude Code users on usage-based billing.
 
-Most people *technically* have caching enabled but never see it working. This tool surfaces cache hits, calculates real savings, warns you before you bust the cache, and tells you when to `/compact`.
+---
+
+## Is this for me?
+
+**Yes** — if you use the Anthropic API directly, or use Claude Code on the **API/usage-based billing plan** (where you pay per token).
+
+**No** — if you're on a flat Claude.ai subscription (Pro, Team, etc.). You pay a fixed monthly fee, so token costs don't apply to you.
+
+---
+
+## The problem
+
+Every time you send a message via the API or Claude Code, Claude re-reads *everything* from scratch — your system prompt, your conversation history, any files you've loaded. You're paying for all those tokens on every single turn.
+
+**Prompt caching** is Anthropic's solution. If your system prompt or context hasn't changed, Claude reads it from cache instead of reprocessing it. Cache reads cost **10% of the normal price** — so instead of $3.00 per million tokens, you pay $0.30.
+
+But here's the catch: **caching is completely invisible by default.** You have no idea:
+- Whether your cache is actually hitting or missing
+- How much you're saving (or losing)
+- When you accidentally broke the cache and why
+
+## What this tool does
+
+It makes caching *visible*. After every message you see exactly what happened:
+
+```
+── Token breakdown ──────────────────────
+  Fresh input:   0 tokens
+  Cache write:   0 tokens
+  Cache read:    1,847 tokens    ← paying 10% price for these
+  Output:        312 tokens
+── Cache status ─────────────────────────
+  CACHE HIT ✅
+  This request:  $0.000648
+  Session saved: $0.004982 (hit rate: 83%)
+─────────────────────────────────────────
+```
+
+Without this tool, caching is a black box. With it, you can see it working, catch when it breaks, and understand exactly how much you're saving per session.
 
 ---
 
@@ -75,28 +113,6 @@ node src/cli.js chat --system "You are a helpful assistant." --ttl 1h
 See available models and pricing:
 ```bash
 node src/cli.js models
-```
-
-**Example CLI output:**
-```
-╔══════════════════════════════════════╗
-║   🧠  Claude Cache Advisor  CLI      ║
-╚══════════════════════════════════════╝
-
-You: What is TypeScript?
-
-Claude: TypeScript is a strongly typed superset of JavaScript...
-
-── Token breakdown ──────────────────────
-  Fresh input:   0 tokens
-  Cache write:   0 tokens
-  Cache read:    1,847 tokens    ← paying 10% price for these
-  Output:        312 tokens
-── Cache status ─────────────────────────
-  CACHE HIT ✅
-  This request:  $0.000648
-  Session saved: $0.004982 (hit rate: 83%)
-─────────────────────────────────────────
 ```
 
 ---
