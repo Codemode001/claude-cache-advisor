@@ -1,0 +1,26 @@
+{
+  "name": "claude-cache-advisor",
+  "version": "1.0.0",
+  "description": "MCP server + CLI that makes Anthropic prompt caching visible, measurable, and easy to use",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "claude-cache-mcp": "./src/server.js",
+    "claude-cache": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "cli": "node src/cli.js chat"
+  },
+  "keywords": ["anthropic", "claude", "mcp", "prompt-caching", "cost-optimization", "claude-code"],
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.36.3",
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
